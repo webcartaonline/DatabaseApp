@@ -1,7 +1,6 @@
 import { uid } from "./id.js";
 import {
   DEFAULT_STATUSES,
-  LEGACY_MENU_LABEL,
   PENDING_CONTACT_STATUSES,
   typeOf,
 } from "../constants/fieldTypes.js";
@@ -28,13 +27,6 @@ export function websiteValue(value) {
   }
   return { on: false, url: "" };
 }
-
-/**
- * Nombre visible de un campo. El antiguo "Carta en Maps" se muestra como
- * Activador sin reescribir los datos guardados (asi no se fuerza una subida).
- */
-export const fieldLabel = (field) =>
-  field.type === "menu" && field.label === LEGACY_MENU_LABEL ? typeOf("menu").label : field.label;
 
 /** Crea un campo vacio del tipo indicado. */
 export function createField(typeId, label, options) {
@@ -108,6 +100,6 @@ export const isPending = (lead) =>
 
 /** Texto sobre el que busca el buscador. */
 export const searchIndex = (lead) =>
-  [lead.name, ...lead.fields.map((field) => `${fieldLabel(field)} ${fieldText(field)}`)]
+  [lead.name, ...lead.fields.map((field) => `${field.label} ${fieldText(field)}`)]
     .join(" ")
     .toLowerCase();

@@ -2,7 +2,7 @@ import { useTheme } from "../../context/ThemeContext.jsx";
 import { statusColor } from "../../lib/statusColor.js";
 import Icon from "../ui/Icon.jsx";
 
-/** Desplegable con punto de color; lo comparten Estado y Carta en Maps. */
+/** Desplegable con punto de color; lo comparten Estado y Activador. */
 export default function OptionSelect({ value, options, label, placeholder, onChange }) {
   const { theme } = useTheme();
   // Si el valor guardado ya no esta en la lista, se muestra igualmente.

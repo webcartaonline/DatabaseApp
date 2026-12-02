@@ -1,6 +1,5 @@
 import { useState } from "react";
 import { typeOf } from "../../constants/fieldTypes.js";
-import { fieldLabel } from "../../lib/leads.js";
 import Icon from "../ui/Icon.jsx";
 import FieldValue from "./FieldValue.jsx";
 
@@ -12,7 +11,7 @@ export default function FieldRow({ field, isFirst, isLast, onChange, onRename, o
   const [menuOpen, setMenuOpen] = useState(false);
   const [renaming, setRenaming] = useState(false);
   const [confirming, setConfirming] = useState(false);
-  const label = fieldLabel(field);
+  const label = field.label;
   const [draftLabel, setDraftLabel] = useState(label);
 
   const startRename = () => {

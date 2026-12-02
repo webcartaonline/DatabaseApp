@@ -38,9 +38,6 @@ export const MENU_KINDS = [
   "Predeterminada",
 ];
 
-/** Nombre que tenia el Activador; los campos antiguos se muestran con el nuevo. */
-export const LEGACY_MENU_LABEL = "Carta en Maps";
-
 /**
  * Todos los tipos que la app sabe pintar. Los marcados como legacy ya no se
  * ofrecen al anadir un campo, pero los negocios que los tienen los conservan.
